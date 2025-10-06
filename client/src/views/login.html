@@ -1,0 +1,38 @@
+<html lang="vn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Tutor Program</title>
+    <!-- CSS file with teammate's design -->
+    <link rel="stylesheet" href="public/css/login.css">
+</head>
+<body>
+    <div class="box">
+        <div class="log-in-text" data-heading="Đăng Nhập">ĐĂNG NHẬP</div>
+        
+        <!-- Display error message if login fails -->
+        <div id="error-message" class="error-message" style="display: none;"></div>
+        
+        <!-- Display success message if needed -->
+        <div id="success-message" class="success-message" style="display: none;"></div>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Tên đăng nhập:</label>
+                <input name="username" type="text" id="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input name="password" type="password" id="password" required>
+            </div>
+            
+            <p>
+                <button type="submit" class="login-btn">Đăng nhập</button>
+            </p>
+        </form>
+    </div>
+    
+    <script src="public/js/login.js"></script>
+</body>
+</html>

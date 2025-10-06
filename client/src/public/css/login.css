@@ -1,0 +1,118 @@
+/* Login Page Styles - Created by teammate */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:wght@779&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(90deg,rgba(255, 255, 255, 1) 0%, rgba(247, 247, 247, 1) 2%, rgba(255, 255, 255, 1) 50%, rgba(237, 237, 237, 1) 100%);
+    font-family: 'Roboto', sans-serif;
+    min-height: 100vh;
+}
+
+.box {
+    width: 550px; 
+    min-height: 400px; 
+    background-color: #fcfcff; 
+    padding: 40px 45px 40px 45px; 
+    border-radius: 5px;
+    margin: 5% auto;
+    box-shadow: 0 4px 8px 10px rgba(189, 189, 189, 0.2), 0 6px 8px 0 rgba(189, 189, 189, 0.19);
+}
+
+.log-in-text {
+    font-size: 40px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: black;
+    position: relative;
+    font-family: 'Roboto';
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Removed animation - keeping text simple and clean */
+
+/* Form styling */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #000;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+.login-btn {
+    background: #000;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 20px;
+}
+
+.login-btn:hover {
+    background: #333;
+    transform: translateY(-2px);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+/* Error/Success messages */
+.error-message {
+    background: #fee;
+    color: #c33;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.success-message {
+    background: #efe;
+    color: #363;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .box {
+        width: 90%;
+        margin: 10% auto;
+        padding: 30px 20px;
+    }
+    
+    .log-in-text {
+        font-size: 32px;
+    }
+}
