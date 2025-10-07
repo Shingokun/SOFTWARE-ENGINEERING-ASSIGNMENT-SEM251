@@ -1,31 +1,43 @@
 /**
  * API Controllers for JSON responses
  */
+import authService from '../services/authService';
 
 const handleLoginApi = (req, res) => {
     try {
         const { username, password } = req.body;
         
-        // TODO: Add real authentication logic here
-        // For now, just demo validation
-        if (username === 'admin' && password === 'admin123') {
-            // Success - return JSON response
+        if (!username || !password) {
+            return res.status(400).json({
+                success: false,
+                message: 'Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.'
+            });
+        }
+        
+        // Authenticate with HCMUT SSO system
+        const user = authService.authenticate(username, password);
+        
+        if (user) {
+            // Success - return user info with role-based data
             return res.json({
                 success: true,
-                message: 'Đăng nhập thành công',
+                message: `Đăng nhập thành công! Chào mừng ${user.fullName}.`,
                 user: {
-                    id: 1,
-                    username: username,
-                    role: 'admin'
+                    username: user.username,
+                    fullName: user.fullName,
+                    email: user.email,
+                    role: user.role,
+                    studentId: user.studentId
                 },
-                // You can add JWT token here later
-                token: 'demo-token-' + Date.now()
+                // Generate simple token (in production, use JWT)
+                token: `hcmut-${user.role}-${Date.now()}`,
+                permissions: getPermissionsByRole(user.role)
             });
         } else {
-            // Failed - return error JSON
+            // Authentication failed
             return res.status(401).json({
                 success: false,
-                message: 'Tên đăng nhập hoặc mật khẩu không đúng. Vui lòng thử lại.'
+                message: 'Tên đăng nhập hoặc mật khẩu không đúng. Vui lòng kiểm tra lại.'
             });
         }
     } catch (error) {
@@ -37,22 +49,54 @@ const handleLoginApi = (req, res) => {
     }
 }
 
+/**
+ * Check if username is admin format
+ * @param {string} username 
+ * @returns {boolean}
+ */
+function isAdminUsername(username) {
+    // Admin usernames: admin, longadmin, etc. (không có @ symbol)
+    return !username.includes('@');
+}
+
+/**
+ * Get role display name in Vietnamese
+ * @param {string} role 
+ * @returns {string}
+ */
+function getRoleDisplayName(role) {
+    const roleNames = {
+        'admin': 'Quản trị viên',
+        'tutor': 'Gia sư',
+        'student': 'Sinh viên'
+    };
+    return roleNames[role] || role;
+}
+
 const handleUserDataApi = (req, res) => {
     try {
         // TODO: Add authentication check here
         // const token = req.headers.authorization;
         
-        // Mock user data
-        const users = [
-            { id: 1, name: 'Nguyễn Văn A', email: 'nguyenvana@example.com', role: 'student' },
-            { id: 2, name: 'Trần Thị B', email: 'tranthib@example.com', role: 'tutor' },
-            { id: 3, name: 'Lê Văn C', email: 'levanc@example.com', role: 'admin' }
-        ];
+        // Get users by role or all users
+        const { role } = req.query;
+        
+        let users;
+        if (role) {
+            users = authService.getUsersByRole(role);
+        } else {
+            // Return all users (admin only)
+            users = authService.getUsers().map(u => {
+                const { password: _, ...userWithoutPassword } = u;
+                return userWithoutPassword;
+            });
+        }
         
         return res.json({
             success: true,
             data: users,
-            total: users.length
+            total: users.length,
+            roles: authService.getRoles()
         });
     } catch (error) {
         console.error('User data API error:', error);
@@ -61,6 +105,17 @@ const handleUserDataApi = (req, res) => {
             message: 'Lỗi server khi lấy dữ liệu người dùng.'
         });
     }
+}
+
+/**
+ * Get permissions by role
+ * @param {string} role 
+ * @returns {Array} Array of permissions
+ */
+function getPermissionsByRole(role) {
+    const roles = authService.getRoles();
+    const roleObj = roles.find(r => r.role === role);
+    return roleObj ? roleObj.permissions : [];
 }
 
 module.exports = {

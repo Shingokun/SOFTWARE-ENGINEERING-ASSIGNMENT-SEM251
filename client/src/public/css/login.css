@@ -59,6 +59,29 @@ body {
 
 .form-group input:focus {
     outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.help-text {
+    display: block;
+    color: #666;
+    font-size: 12px;
+    margin-top: 4px;
+    font-style: italic;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
     border-color: #000;
     box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
 }

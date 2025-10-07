@@ -1,0 +1,19 @@
+# HCMUT SSO User Database (Temporary)
+# Format: username|password|role|fullName|email|studentId
+# Roles: admin, tutor, student
+
+# Admin accounts
+admin|admin123|admin|Quản trị viên hệ thống|admin@hcmut.edu.vn|ADMIN001
+longadmin|password123|admin|Nguyễn Văn Long|long.admin@hcmut.edu.vn|ADMIN002
+
+# Tutor accounts  
+tutor1|tutor123|tutor|Thầy Nguyễn Văn A|nguyenvana@hcmut.edu.vn|GV001
+tutor2|tutor456|tutor|Cô Trần Thị B|tranthib@hcmut.edu.vn|GV002
+tutor3|khoi123|tutor|Nguyễn Khôi|khoi.tutor@hcmut.edu.vn|GV003
+
+# Student accounts
+student1|student123|student|Nguyễn Văn Nam|nam.nguyen@hcmut.edu.vn|2212345
+student2|student456|student|Trần Thị Hoa|hoa.tran@hcmut.edu.vn|2212346
+student3|student789|student|Lê Văn Đức|duc.le@hcmut.edu.vn|2212347
+long|long123|student|Long Nguyễn|long.student@hcmut.edu.vn|2212348
+du|du123|student|Du Nguyễn|du.student@hcmut.edu.vn|2212349

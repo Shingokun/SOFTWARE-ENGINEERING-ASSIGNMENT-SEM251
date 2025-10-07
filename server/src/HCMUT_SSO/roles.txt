@@ -1,0 +1,6 @@
+# HCMUT Role Definitions
+# Format: role|permissions|description
+
+admin|all|Quản trị viên hệ thống - có toàn quyền
+tutor|manage_students,view_reports,create_courses,manage_schedule|Gia sư - quản lý sinh viên và khóa học
+student|view_courses,register_courses,view_schedule,view_profile|Sinh viên - xem và đăng ký khóa học

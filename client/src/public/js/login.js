@@ -9,11 +9,17 @@ document.addEventListener('DOMContentLoaded', function() {
     loginForm.addEventListener('submit', async function(e) {
         e.preventDefault();
         
-        const username = document.getElementById('username').value;
+        const username = document.getElementById('username').value.trim();
         const password = document.getElementById('password').value;
         
         // Hide previous messages
         hideMessages();
+        
+        // Basic validation
+        if (!username || !password) {
+            showErrorMessage('Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.');
+            return;
+        }
         
         try {
             const response = await fetch(`${API_BASE_URL}/api/login`, {
