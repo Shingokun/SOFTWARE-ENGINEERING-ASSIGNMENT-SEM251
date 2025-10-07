@@ -23,14 +23,11 @@ class AuthService {
             );
             
             return lines.map(line => {
-                const [username, password, role, fullName, email, studentId] = line.split('|');
+                const [username, password, role] = line.split('|');
                 return {
                     username: username?.trim(),
                     password: password?.trim(),
-                    role: role?.trim(),
-                    fullName: fullName?.trim(),
-                    email: email?.trim(),
-                    studentId: studentId?.trim()
+                    role: role?.trim()
                 };
             });
         } catch (error) {
@@ -104,9 +101,11 @@ class AuthService {
         );
         
         if (user) {
-            // Remove password from returned object
-            const { password: _, ...userWithoutPassword } = user;
-            return userWithoutPassword;
+            // Return user without password
+            return {
+                username: user.username,
+                role: user.role
+            };
         }
         
         return null;

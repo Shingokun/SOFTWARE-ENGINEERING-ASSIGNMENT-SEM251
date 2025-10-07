@@ -1,5 +1,11 @@
 import express from 'express';
-import { handleLoginApi, handleUserDataApi } from '../controller/apiController';
+import { 
+    handleLoginApi, 
+    handleUserDataApi,
+    handleUserProfileApi,
+    handleUpdateProfileApi,
+    handleUserCoursesApi
+} from '../controller/apiController';
 
 const router = express.Router();
 
@@ -13,6 +19,13 @@ const initApiRoutes = (app) => {
     
     // User management routes
     router.get('/users', handleUserDataApi);
+    
+    // User profile routes
+    router.get('/profile/:username', handleUserProfileApi);
+    router.put('/profile/:username', handleUpdateProfileApi);
+    
+    // User courses routes
+    router.get('/courses/:username', handleUserCoursesApi);
     
     // Health check
     router.get('/health', (req, res) => {

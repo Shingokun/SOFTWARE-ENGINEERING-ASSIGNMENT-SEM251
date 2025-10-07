@@ -1,0 +1,33 @@
+# HCMUT DATACORE - System Configuration
+# Configuration settings for the HCMUT tutoring system
+
+# Database Settings
+DB_TYPE=file_based
+DATA_PATH=./HCMUT_DATACORE/
+BACKUP_ENABLED=true
+BACKUP_INTERVAL=24h
+
+# Authentication Settings
+SESSION_TIMEOUT=2h
+PASSWORD_MIN_LENGTH=6
+ALLOW_GUEST_ACCESS=false
+
+# System Settings
+SYSTEM_NAME=HCMUT Tutor Program
+VERSION=1.0.0
+ENVIRONMENT=development
+DEBUG_MODE=true
+
+# Email Settings (for future implementation)
+SMTP_HOST=smtp.hcmut.edu.vn
+SMTP_PORT=587
+EMAIL_FROM=noreply@hcmut.edu.vn
+
+# File Upload Settings
+MAX_FILE_SIZE=10MB
+ALLOWED_EXTENSIONS=.pdf,.doc,.docx,.jpg,.png
+
+# Logging Settings
+LOG_LEVEL=info
+LOG_PATH=./logs/
+ENABLE_ACCESS_LOG=true

@@ -1,0 +1,12 @@
+# HCMUT DATACORE - Student Enrollments
+# Tracks which students are enrolled in which courses
+# Format: enrollmentId|studentId|courseId|enrollDate|status|grade
+
+ENR001|long|CS101|2025-09-01|enrolled|
+ENR002|long|CS102|2025-09-01|enrolled|
+ENR003|student1|CS101|2025-09-01|enrolled|A
+ENR004|student1|EE201|2025-09-01|completed|B+
+ENR005|student2|EE201|2025-09-01|enrolled|
+ENR006|student3|ME301|2025-09-01|enrolled|
+ENR007|du|CS101|2025-09-05|enrolled|
+ENR008|student2|CS101|2025-09-02|enrolled|B

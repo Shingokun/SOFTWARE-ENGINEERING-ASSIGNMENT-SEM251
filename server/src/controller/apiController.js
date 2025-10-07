@@ -2,6 +2,7 @@
  * API Controllers for JSON responses
  */
 import authService from '../services/authService';
+import dataCoreService from '../services/dataCoreService';
 
 const handleLoginApi = (req, res) => {
     try {
@@ -18,16 +19,21 @@ const handleLoginApi = (req, res) => {
         const user = authService.authenticate(username, password);
         
         if (user) {
+            // Get detailed profile from DataCore
+            const userProfile = dataCoreService.getUserProfile(username);
+            
             // Success - return user info with role-based data
             return res.json({
                 success: true,
-                message: `Đăng nhập thành công! Chào mừng ${user.fullName}.`,
+                message: `Đăng nhập thành công! Chào mừng ${userProfile?.fullName || username}.`,
                 user: {
                     username: user.username,
-                    fullName: user.fullName,
-                    email: user.email,
                     role: user.role,
-                    studentId: user.studentId
+                    fullName: userProfile?.fullName || '',
+                    email: userProfile?.email || '',
+                    studentId: userProfile?.studentId || '',
+                    department: userProfile?.department || '',
+                    phone: userProfile?.phone || ''
                 },
                 // Generate simple token (in production, use JWT)
                 token: `hcmut-${user.role}-${Date.now()}`,
@@ -111,6 +117,124 @@ const handleUserDataApi = (req, res) => {
  * Get permissions by role
  * @param {string} role 
  * @returns {Array} Array of permissions
+/**
+ * Handle user profile API endpoints
+ */
+const handleUserProfileApi = (req, res) => {
+    try {
+        const { username } = req.params;
+        
+        if (!username) {
+            return res.status(400).json({
+                success: false,
+                message: 'Username is required'
+            });
+        }
+
+        const userProfile = dataCoreService.getUserProfile(username);
+        
+        if (userProfile) {
+            return res.json({
+                success: true,
+                data: userProfile
+            });
+        } else {
+            return res.status(404).json({
+                success: false,
+                message: 'User profile not found'
+            });
+        }
+    } catch (error) {
+        console.error('Error fetching user profile:', error);
+        return res.status(500).json({
+            success: false,
+            message: 'Server error'
+        });
+    }
+};
+
+/**
+ * Handle update user profile API
+ */
+const handleUpdateProfileApi = (req, res) => {
+    try {
+        const { username } = req.params;
+        const profileData = req.body;
+        
+        if (!username) {
+            return res.status(400).json({
+                success: false,
+                message: 'Username is required'
+            });
+        }
+
+        const success = dataCoreService.updateUserProfile(username, profileData);
+        
+        if (success) {
+            return res.json({
+                success: true,
+                message: 'Profile updated successfully'
+            });
+        } else {
+            return res.status(400).json({
+                success: false,
+                message: 'Failed to update profile'
+            });
+        }
+    } catch (error) {
+        console.error('Error updating user profile:', error);
+        return res.status(500).json({
+            success: false,
+            message: 'Server error'
+        });
+    }
+};
+
+/**
+ * Get user courses (enrollments for students, taught courses for tutors)
+ */
+const handleUserCoursesApi = (req, res) => {
+    try {
+        const { username } = req.params;
+        const { role } = req.query;
+        
+        if (!username) {
+            return res.status(400).json({
+                success: false,
+                message: 'Username is required'
+            });
+        }
+
+        let courses = [];
+        if (role === 'student') {
+            const enrollments = dataCoreService.getUserEnrollments(username);
+            const allCourses = dataCoreService.getAllCourses();
+            courses = enrollments.map(enrollment => {
+                const course = allCourses.find(c => c.courseId === enrollment.courseId);
+                return {
+                    ...course,
+                    enrollmentInfo: enrollment
+                };
+            });
+        } else if (role === 'tutor') {
+            courses = dataCoreService.getTutorCourses(username);
+        }
+        
+        return res.json({
+            success: true,
+            data: courses
+        });
+    } catch (error) {
+        console.error('Error fetching user courses:', error);
+        return res.status(500).json({
+            success: false,
+            message: 'Server error'
+        });
+    }
+};
+
+/**
+ * Helper function to get permissions by role
  */
 function getPermissionsByRole(role) {
     const roles = authService.getRoles();
@@ -120,5 +244,8 @@ function getPermissionsByRole(role) {
 
 module.exports = {
     handleLoginApi,
-    handleUserDataApi
+    handleUserDataApi,
+    handleUserProfileApi,
+    handleUpdateProfileApi,
+    handleUserCoursesApi
 }

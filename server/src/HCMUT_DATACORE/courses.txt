@@ -1,0 +1,9 @@
+# HCMUT DATACORE - Courses Database
+# Course information for the tutoring system
+# Format: courseId|courseName|instructorId|department|credits|description|status
+
+CS101|Lập trình căn bản|tutor1|Khoa KTMT|3|Học lập trình với C/C++ cơ bản|active
+CS102|Cấu trúc dữ liệu và giải thuật|tutor1|Khoa KTMT|4|Các cấu trúc dữ liệu và thuật toán cơ bản|active
+EE201|Mạch điện tử|tutor2|Khoa Điện tử|3|Thiết kế và phân tích mạch điện tử|active
+ME301|Cơ học vật rắn|tutor3|Khoa Cơ khí|4|Nguyên lý cơ học trong kỹ thuật|active
+CS201|Lập trình hướng đối tượng|tutor1|Khoa KTMT|4|OOP với Java và C++|planning

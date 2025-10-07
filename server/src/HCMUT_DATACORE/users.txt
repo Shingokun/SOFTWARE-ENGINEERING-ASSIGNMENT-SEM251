@@ -1,0 +1,19 @@
+# HCMUT DATACORE - User Management System
+# Central database for HCMUT users
+# Format: username|password|role|fullName|email|studentId|department|phone
+
+# === ADMIN ACCOUNTS ===
+admin|admin123|admin|Quản trị viên hệ thống|admin@hcmut.edu.vn|ADMIN001|IT Department|+84-28-3869-2115
+longadmin|password123|admin|Nguyễn Văn Long|long.admin@hcmut.edu.vn|ADMIN002|IT Department|+84-28-3869-2116
+
+# === TUTOR ACCOUNTS ===
+tutor1|tutor123|tutor|TS. Nguyễn Văn A|nguyenvana@hcmut.edu.vn|GV001|Khoa Khoa học Máy tính|+84-28-3869-3001
+tutor2|tutor456|tutor|PGS. Trần Thị B|tranthib@hcmut.edu.vn|GV002|Khoa Điện tử|+84-28-3869-3002
+tutor3|khoi123|tutor|ThS. Nguyễn Khôi|khoi.tutor@hcmut.edu.vn|GV003|Khoa Cơ khí|+84-28-3869-3003
+
+# === STUDENT ACCOUNTS ===
+student1|student123|student|Nguyễn Văn Nam|nam.nguyen@hcmut.edu.vn|2212345|Khoa KTMT|+84-90-123-4567
+student2|student456|student|Trần Thị Hoa|hoa.tran@hcmut.edu.vn|2212346|Khoa Điện tử|+84-90-234-5678
+student3|student789|student|Lê Văn Đức|duc.le@hcmut.edu.vn|2212347|Khoa Cơ khí|+84-90-345-6789
+long|long123|student|Long Nguyễn|long.student@hcmut.edu.vn|2212348|Khoa KTMT|+84-90-456-7890
+du|du123|student|Du Nguyễn|du.student@hcmut.edu.vn|2212349|Khoa KTMT|+84-90-567-8901

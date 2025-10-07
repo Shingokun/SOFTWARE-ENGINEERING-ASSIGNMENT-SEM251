@@ -1,0 +1,7 @@
+# HCMUT DATACORE - Role Permissions
+# Defines permissions for each role in the system
+# Format: role|permissions|description
+
+admin|all|Quản trị viên có toàn quyền quản lý hệ thống
+tutor|manage_courses,view_students,grade_students,create_assignments,view_reports|Gia sư quản lý khóa học và học viên
+student|view_courses,register_courses,submit_assignments,view_grades,view_schedule|Sinh viên tham gia khóa học và xem thông tin cá nhân
